@@ -201,9 +201,19 @@ public class userprofile extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void outbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_outbtnActionPerformed
-       session.getInstance().clearSession();
-    new landing().setVisible(true);
-    dispose();
+        int confirm = JOptionPane.showConfirmDialog(
+        this,
+        "Are you sure you want to logout?",
+        "Logout Confirmation",
+        JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm == JOptionPane.YES_OPTION) {
+        session.getInstance().clearSession();
+        JOptionPane.showMessageDialog(this, "Logged out successfully!");
+        new login.loginscreen().setVisible(true);
+        dispose();
+    }
     }//GEN-LAST:event_outbtnActionPerformed
 
     private void boardbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_boardbtnActionPerformed

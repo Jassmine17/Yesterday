@@ -80,7 +80,7 @@ public class profile extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        jButton1 = new javax.swing.JButton();
+        edbtn = new javax.swing.JButton();
         logbtn = new javax.swing.JButton();
         profbtn = new javax.swing.JButton();
         userbtn = new javax.swing.JButton();
@@ -104,11 +104,16 @@ public class profile extends javax.swing.JFrame {
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jButton1.setBackground(new java.awt.Color(110, 74, 58));
-        jButton1.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
-        jButton1.setForeground(new java.awt.Color(245, 230, 211));
-        jButton1.setText("Edit Profile");
-        getContentPane().add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 280, 130, 40));
+        edbtn.setBackground(new java.awt.Color(110, 74, 58));
+        edbtn.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
+        edbtn.setForeground(new java.awt.Color(245, 230, 211));
+        edbtn.setText("Edit Profile");
+        edbtn.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                edbtnActionPerformed(evt);
+            }
+        });
+        getContentPane().add(edbtn, new org.netbeans.lib.awtextra.AbsoluteConstraints(260, 280, 130, 40));
 
         logbtn.setBackground(new java.awt.Color(110, 74, 58));
         logbtn.setFont(new java.awt.Font("SansSerif", 0, 18)); // NOI18N
@@ -209,7 +214,7 @@ public class profile extends javax.swing.JFrame {
         getContentPane().add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(460, 110, -1, -1));
 
         Pics.setIcon(new javax.swing.ImageIcon(getClass().getResource("/admin/profilepic-removebg-preview.png"))); // NOI18N
-        getContentPane().add(Pics, new org.netbeans.lib.awtextra.AbsoluteConstraints(210, 80, -1, -1));
+        getContentPane().add(Pics, new org.netbeans.lib.awtextra.AbsoluteConstraints(220, 80, -1, -1));
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/admin/Sidebar background.png"))); // NOI18N
         getContentPane().add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 180, 430));
@@ -230,9 +235,19 @@ public class profile extends javax.swing.JFrame {
     }//GEN-LAST:event_profbtnActionPerformed
 
     private void logbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_logbtnActionPerformed
-    session.getInstance().clearSession();
-    new landing().setVisible(true);
-    dispose();
+     int confirm = JOptionPane.showConfirmDialog(
+        this,
+        "Are you sure you want to logout?",
+        "Logout Confirmation",
+        JOptionPane.YES_NO_OPTION
+    );
+
+    if (confirm == JOptionPane.YES_OPTION) {
+        session.getInstance().clearSession();
+        JOptionPane.showMessageDialog(this, "Logged out successfully!");
+        new login.loginscreen().setVisible(true);
+        dispose();
+    }
 
     }//GEN-LAST:event_logbtnActionPerformed
 
@@ -254,47 +269,24 @@ public class profile extends javax.swing.JFrame {
         dispose();
     }//GEN-LAST:event_boardbtnActionPerformed
 
+    private void edbtnActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_edbtnActionPerformed
+        edit edbtn = new edit();
+        edbtn.setVisible(true);
+        dispose();
+    }//GEN-LAST:event_edbtnActionPerformed
+
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(profile.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(profile.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(profile.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(profile.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new profile().setVisible(true);
-            }
-        });
-    }
+    
+    
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel Pics;
     private javax.swing.JButton boardbtn;
+    private javax.swing.JButton edbtn;
     private javax.swing.JLabel emaillbl;
     private javax.swing.JLabel idlbl;
-    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
